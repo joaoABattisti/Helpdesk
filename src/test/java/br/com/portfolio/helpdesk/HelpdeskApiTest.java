@@ -125,6 +125,14 @@ class HelpdeskApiTest {
                 .content("{\"status\":\"EM_ANDAMENTO\"}"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.status").value("EM_ANDAMENTO"));
+    mockMvc
+        .perform(get("/api/tickets?status=EM_ANDAMENTO"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$", org.hamcrest.Matchers.hasSize(1)));
+    mockMvc
+        .perform(get("/api/tickets/{id}", ticketId))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.status").value("EM_ANDAMENTO"));
 
     mockMvc
         .perform(
@@ -154,7 +162,10 @@ class HelpdeskApiTest {
 
     String client = "{\"name\":\"Ana Souza\",\"email\":\"ana@example.com\"}";
     mockMvc
-        .perform(post("/api/clients").contentType(MediaType.APPLICATION_JSON).content(client))
+        .perform(
+            post("/api/clients")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\":\"Ana Souza\",\"email\":\"ANA@EXAMPLE.COM\"}"))
         .andExpect(status().isCreated());
     mockMvc
         .perform(post("/api/clients").contentType(MediaType.APPLICATION_JSON).content(client))
