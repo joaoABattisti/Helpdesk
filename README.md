@@ -23,6 +23,16 @@ mvn spring-boot:run
 
 A API inicia em http://localhost:8080. Para parar o banco: docker compose down.
 
+## Testes
+
+Execute a suíte automatizada com:
+
+~~~bash
+mvn test
+~~~
+
+Os testes usam um banco H2 temporário e validam cadastro, consulta, atualização e remoção de clientes e chamados, filtros por prioridade/status, mudança de status, dados inválidos, e-mails duplicados e referências inexistentes. Um cliente que ainda possui chamados não pode ser removido.
+
 ## Exemplo de requisição
 
 Crie o cliente:
